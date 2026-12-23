@@ -1,0 +1,332 @@
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: #0b1018;
+    color: #f2edf0;
+}
+
+body {
+    font-family: Georgia, 'Times New Roman', serif;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+    color: inherit;
+}
+
+button:focus-visible {
+    outline: 2px solid #e9d6b8;
+    outline-offset: 4px;
+}
+
+button:disabled {
+    cursor: default;
+}
+
+#game {
+    height: 100dvh;
+    min-height: 320px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #101625;
+}
+
+canvas, #vignette, #black {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#scene {
+    filter: saturate(.88);
+    transition: opacity .45s;
+}
+
+#vignette {
+    background: radial-gradient(
+        ellipse at 50% 43%,
+        transparent 20%,
+        #0d101657 70%,
+        #080b12a8 100%
+    );
+    z-index: 1;
+}
+
+#hud {
+    position: absolute;
+    left: clamp(18px, 4vw, 60px);
+    right: clamp(18px, 4vw, 60px);
+    top: clamp(20px, 4vh, 38px);
+    z-index: 2;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    font: 500 12px/1.5 system-ui;
+    letter-spacing: .17em;
+    color: #d6d8e4;
+    text-shadow: 0 1px 8px #000;
+}
+
+#chapter {
+    text-transform: uppercase;
+}
+
+#location {
+    letter-spacing: .05em;
+    color: #a4adbf;
+    margin-top: 4px;
+    font-size: 13px;
+}
+
+#sound {
+    font: 500 12px system-ui;
+    padding: 9px 12px;
+    background: #11172365;
+    border: 1px solid #aeb8c93b;
+    border-radius: 4px;
+    backdrop-filter: blur(8px);
+    letter-spacing: .04em;
+}
+
+#title-screen {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    padding: 7vw;
+    background: linear-gradient(
+        90deg,
+        #060b13bb 0%,
+        #11182230 62%,
+        transparent 100%
+    );
+}
+
+.title-inner {
+    max-width: 610px;
+    animation: enter 1s ease both;
+}
+
+.eyebrow {
+    font: 500 12px system-ui;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: #b5c4d7;
+}
+
+h1 {
+    font-size: clamp(50px, 8vw, 116px);
+    line-height: .98;
+    letter-spacing: -.055em;
+    font-weight: 400;
+    margin: 16px 0 34px;
+    text-shadow: 0 5px 25px #070b13;
+}
+
+h1 span {
+    color: #b78e8e;
+}
+
+#begin, #again {
+    border: 1px solid #b7c4d1a0;
+    border-radius: 3px;
+    padding: 15px 32px;
+    background: #0b121bbd;
+    font: 400 18px Georgia;
+    transition: background .2s, transform .2s;
+}
+
+#begin:hover, #again:hover {
+    background: #344353;
+    transform: translateY(-2px);
+}
+
+.quiet {
+    font: 12px/1.5 system-ui;
+    color: #bdc4d0;
+    max-width: 300px;
+    margin-top: 18px;
+}
+
+#dialogue {
+    position: absolute;
+    z-index: 3;
+    bottom: clamp(16px, 4vh, 40px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(850px, 94%);
+    padding: clamp(16px, 2.7vw, 30px);
+    border: 1px solid #9baeba65;
+    box-shadow: 0 12px 52px #0009, inset 0 1px 0 #ffffff12;
+    background: linear-gradient(120deg, #121b2aed, #0c111ded);
+    border-radius: 6px;
+    backdrop-filter: blur(14px);
+    max-height: 72vh;
+    overflow-y: auto;
+}
+
+#dialogue.enter {
+    animation: dialogue .42s ease both;
+}
+
+#name {
+    font: 600 12px/1.5 system-ui;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: #d1a3a7;
+    margin-bottom: 12px;
+}
+
+#words {
+    font-size: clamp(17px, 2.1vw, 22px);
+    line-height: 1.6;
+    min-height: 3.3em;
+    white-space: pre-wrap;
+    text-wrap: pretty;
+}
+
+#choices {
+    display: grid;
+    gap: 7px;
+    margin-top: 18px;
+}
+
+#choices button {
+    background: #b4bdcc09;
+    border: 1px solid #aebbc54a;
+    border-radius: 3px;
+    padding: 12px 15px;
+    text-align: left;
+    font: 16px/1.35 Georgia;
+    transition: background .2s, border .2s, transform .2s;
+}
+
+#choices button:hover {
+    background: #b3c1d323;
+    border-color: #c7d3e1ad;
+    transform: translateX(3px);
+}
+
+#choices .continue {
+    text-align: right;
+    border-color: transparent;
+    background: transparent;
+    color: #d5c4b8;
+    padding-right: 3px;
+}
+
+#choices .continue:hover {
+    color: white;
+    background: #ffffff0a;
+}
+
+#blood {
+    z-index: 6;
+    display: none;
+}
+
+#black {
+    background: #030305;
+    opacity: 0;
+    z-index: 7;
+    transition: opacity 1.5s;
+}
+
+#end {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    z-index: 8;
+}
+
+#end button {
+    background: transparent;
+    animation: appear 1.7s ease both;
+    border-color: #88858f;
+    color: #e3d9dc;
+    padding: 16px 36px;
+}
+
+#end button:hover {
+    background: #ffffff10;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@keyframes enter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes dialogue {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+@keyframes appear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (max-width: 600px) {
+    #hud {
+        top: 15px;
+    }
+
+    #dialogue {
+        bottom: 12px;
+        max-height: 72vh;
+    }
+
+    #words {
+        font-size: 17px;
+        min-height: 2.7em;
+    }
+
+    #choices {
+        margin-top: 12px;
+    }
+
+    #choices button {
+        font-size: 15px;
+        padding: 11px;
+    }
+
+    #title-screen {
+        padding: 8vw;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01s !important;
+        transition-duration: .01s !important;
+    }
+}
