@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#101625">
+    <title>The Last Walk Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="game" aria-label="The Last Walk Home visual novel">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div id="vignette"></div>
+
+    <header id="hud">
+        <div>
+            <div id="chapter"></div>
+            <div id="location"></div>
+        </div>
+        <button id="sound" aria-label="Toggle ambience" title="Toggle ambience">
+            Sound off
+        </button>
+    </header>
+
+    <section id="title-screen">
+        <div class="title-inner">
+            <p class="eyebrow">A winter horror story</p>
+            <h1>The Last<br>Walk Home<span>.</span></h1>
+            <button id="begin">Begin story</button>
+            <p class="quiet">
+                Contains fictional horror and stylized blood effects.
+            </p>
+        </div>
+    </section>
+
+    <section id="dialogue" hidden aria-live="polite">
+        <div id="name"></div>
+        <div id="words"></div>
+        <div id="choices"></div>
+    </section>
+
+    <canvas id="blood" aria-hidden="true"></canvas>
+    <div id="black"></div>
+
+    <section id="end" hidden>
+        <button id="again">Play again</button>
+    </section>
+</main>
+
+<script src="story.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
